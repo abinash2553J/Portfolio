@@ -79,7 +79,17 @@ export function QuotesSection() {
             >
               →
             </button>
-            <button className="quotes__btn" onClick={() => setPaused((p) => !p)} aria-label={paused ? 'Resume quote rotation' : 'Pause quote rotation'} title={paused ? 'Resume rotation' : 'Pause rotation'}>{paused ? '▶' : 'Ⅱ'}</button>
+            <button
+              className="quotes__btn quotes__btn--toggle"
+              onClick={() => setPaused((p) => !p)}
+              aria-label={paused ? 'Resume quote rotation' : 'Pause quote rotation'}
+              title={paused ? 'Resume rotation' : 'Pause rotation'}
+            >
+              <span className="quotes__icon-swap" data-paused={paused || undefined} aria-hidden="true">
+                <span className="quotes__icon quotes__icon--pause" />
+                <span className="quotes__icon quotes__icon--play" />
+              </span>
+            </button>
           </div>
         </div>
 

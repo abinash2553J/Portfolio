@@ -1878,7 +1878,52 @@ a:hover .arrow--w {
 }
 
 .quotes__btn:active {
-  transform: scale(0.94);
+  transform: scale(0.96);
+}
+
+.quotes__icon-swap {
+  display: grid;
+  place-items: center;
+  width: 13px;
+  height: 13px;
+}
+
+.quotes__icon {
+  grid-area: 1 / 1;
+  width: 13px;
+  height: 13px;
+  background-color: currentColor;
+  -webkit-mask: center / contain no-repeat;
+  mask: center / contain no-repeat;
+  transition:
+    opacity 0.3s cubic-bezier(0.2, 0, 0, 1),
+    transform 0.3s cubic-bezier(0.2, 0, 0, 1),
+    filter 0.3s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.quotes__icon--pause {
+  -webkit-mask-image: url('/pause.svg');
+  mask-image: url('/pause.svg');
+}
+
+.quotes__icon--play {
+  -webkit-mask-image: url('/play.svg');
+  mask-image: url('/play.svg');
+  transform: translateX(0.5px) scale(0.25);
+  opacity: 0;
+  filter: blur(4px);
+}
+
+.quotes__icon-swap[data-paused] .quotes__icon--pause {
+  transform: scale(0.25);
+  opacity: 0;
+  filter: blur(4px);
+}
+
+.quotes__icon-swap[data-paused] .quotes__icon--play {
+  transform: translateX(0.5px) scale(1);
+  opacity: 1;
+  filter: blur(0px);
 }
 
 .quotes__btn--shuffle svg {

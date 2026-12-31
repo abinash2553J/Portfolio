@@ -132,7 +132,7 @@ export function Work() {
   return (
     <>
       <PageHead index="01" label="Work" title="Selected work">
-        Three products I designed and built end to end, and the engineering decisions behind them.
+        Products I designed and built end to end, and the engineering decisions behind them.
       </PageHead>
       <div className="work">
         {FEATURED.map(({ slug, name, kind, summary, stack, links }, i) => (
